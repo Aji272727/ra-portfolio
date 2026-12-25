@@ -1,27 +1,30 @@
-import { useState } from 'react';
-import { 
-  PhoneCall, 
-  Database, 
-  Youtube, 
-  Search, 
+import { useState, useEffect } from 'react';
+import {
+  PhoneCall,
+  Database,
+  Youtube,
+  Search,
   MessageSquare,
-  ArrowUpRight, 
-  CheckCircle2, 
+  ArrowUpRight,
+  CheckCircle2,
   X,
   Clock,
   Briefcase,
   ChevronLeft,
   ChevronRight,
-  Maximize2,
   Cpu,
   HeartPulse,
-  Car
+  Car,
+  PlayCircle,
 } from 'lucide-react';
+
+type FilterKey = 'All' | 'Full-Stack & SaaS' | 'Voice & Chat AI' | 'CRM & Operations' | 'Content & Research';
 
 interface Project {
   id: number;
   title: string;
   category: string;
+  filterGroup: FilterKey;
   problem: string;
   solution: string;
   impact: string;
@@ -38,6 +41,21 @@ export default function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [activeFilter, setActiveFilter] = useState<FilterKey>('All');
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (lightboxImage) {
+          setLightboxImage(null);
+        } else if (selectedProject) {
+          setSelectedProject(null);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxImage, selectedProject]);
 
   const getYoutubeEmbedUrl = (url: string) => {
     const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{11})/);
@@ -47,235 +65,298 @@ export default function Portfolio() {
   const projects: Project[] = [
     {
       id: 9,
-      title: "Car Rental Business Automation",
-      category: "Full-Stack Business Automation",
-      problem: "Traditional car rental businesses spend significant time manually managing customer inquiries, vehicle availability, bookings, rental agreements, payment collection, fleet tracking, maintenance reminders, and accounting updates — creating high administrative overhead and a poor customer experience.",
-      solution: "Built a full-stack car rental automation suite combining a custom booking portal, admin dashboard, GoHighLevel CRM, AI receptionist, n8n orchestration, and Stripe payments. Every stage from lead to vehicle return is handled automatically with zero manual intervention.",
-      impact: "Reduced admin workload by 80%, faster booking and onboarding, automated payment collection, and real-time business analytics — scalable for any growing rental business.",
-      timeSaved: "40+ Hours/Week",
-      technologies: ["GoHighLevel CRM", "n8n", "Stripe API", "QuickBooks API", "Google Reviews API", "Webhook Integrations", "AI Chat Assistant", "Custom Admin Dashboard", "Responsive Booking Portal"],
-      features: [
-        "Custom customer-facing booking portal with live vehicle availability",
-        "Admin dashboard: fleet, bookings, contracts, damage reports, maintenance & accounting",
-        "GoHighLevel CRM pipeline: Lead → Inquiry → Booked → Active Rental → Returned → Completed",
-        "AI Receptionist for automated customer inquiries and booking confirmations",
-        "Digital rental agreements with e-signature and automated dispatch",
-        "Stripe payment processing with deposit management and invoice automation",
-        "Google Review automation and QuickBooks accounting sync",
-        "n8n workflow orchestration connecting all systems end-to-end"
+      title: 'Car Rental Business Automation',
+      category: 'Full-Stack SaaS & Automation',
+      filterGroup: 'Full-Stack & SaaS',
+      problem:
+        'Traditional car rental businesses spend significant time manually managing customer inquiries, vehicle availability, bookings, rental agreements, payment collection, fleet tracking, maintenance reminders, and accounting updates — creating high administrative overhead and a poor customer experience.',
+      solution:
+        'Built a full-stack car rental automation suite combining a custom booking portal, admin dashboard, GoHighLevel CRM, AI receptionist, n8n orchestration, and Stripe payments. Every stage from lead to vehicle return is handled automatically with zero manual intervention.',
+      impact:
+        'Reduced admin workload by 80%, faster booking and onboarding, automated payment collection, and real-time business analytics.',
+      timeSaved: '40+ hrs/week',
+      technologies: [
+        'GoHighLevel CRM',
+        'n8n',
+        'Stripe API',
+        'QuickBooks API',
+        'Google Reviews API',
+        'Webhooks',
+        'AI Chat Assistant',
+        'Custom Admin Dashboard',
+        'Booking Portal',
       ],
-      icon: <Car className="w-5 h-5 text-sky-400" />,
-      price: "Starting at $12,000 — includes custom booking portal, admin dashboard, GoHighLevel CRM, AI Receptionist, n8n orchestration, Stripe integration, digital contracts, damage reports, maintenance tracking, Google Review automation, accounting sync, reporting dashboard, and CRM pipelines. Monthly retainer from $500–$5,000/month depending on scope.",
-      videoUrl: "https://youtu.be/xFYuEyPg4gg",
+      features: [
+        'Custom customer-facing booking portal with live vehicle availability',
+        'Admin dashboard: fleet, bookings, contracts, damage reports, maintenance & accounting',
+        'GoHighLevel CRM pipeline: Lead → Inquiry → Booked → Active Rental → Returned → Completed',
+        'AI Receptionist for automated customer inquiries and booking confirmations',
+        'Digital rental agreements with e-signature and automated dispatch',
+        'Stripe payment processing with deposit management and invoice automation',
+        'Google Review automation and QuickBooks accounting sync',
+        'n8n workflow orchestration connecting all systems end-to-end',
+      ],
+      icon: <Car className="w-4 h-4 text-emerald-700" />,
+      price:
+        'Starting at $12,000 — includes custom booking portal, admin dashboard, GoHighLevel CRM, AI Receptionist, n8n orchestration, Stripe integration, digital contracts, damage reports, maintenance tracking, Google Review automation, accounting sync, reporting dashboard, and CRM pipelines. Monthly retainer from $500–$5,000/month depending on scope.',
+      videoUrl: 'https://youtu.be/xFYuEyPg4gg',
       screenshots: [
-        "/crba-infographic.jpg",
-        "/crba-public-page.png",
-        "/crba-admin-dashboard.png",
-        "/crba-dashboard.png",
-        "/crba-bookings.png",
-        "/crba-fleet.png",
-        "/crba-customers.png",
-        "/crba-contracts.png",
-        "/crba-damage-reports.png",
-        "/crba-maintenance.png",
-        "/crba-crm-pipeline.png",
-        "/crba-accounting.png",
-        "/crba-settings.png",
-        "/crba-n8n-workflow.png",
-        "/crba-ghl-new-booking.png",
-        "/crba-ghl-return.png",
-        "/crba-ghl-opportunities.png"
-      ]
+        '/crba-infographic.jpg',
+        '/crba-public-page.png',
+        '/crba-admin-dashboard.png',
+        '/crba-dashboard.png',
+        '/crba-bookings.png',
+        '/crba-fleet.png',
+        '/crba-customers.png',
+        '/crba-contracts.png',
+        '/crba-damage-reports.png',
+        '/crba-maintenance.png',
+        '/crba-crm-pipeline.png',
+        '/crba-accounting.png',
+        '/crba-settings.png',
+        '/crba-n8n-workflow.png',
+        '/crba-ghl-new-booking.png',
+        '/crba-ghl-return.png',
+        '/crba-ghl-opportunities.png',
+      ],
     },
     {
       id: 1,
-      title: "AI Voice Receptionist & Appointment System",
-      category: "Voice AI & Scheduling",
-      problem: "Missed phone inquiries outside operational hours and manual front-desk scheduling backlogs resulted in lost bookings and administrative overhead.",
-      solution: "Developed an automated AI voice receptionist using Vapi and ElevenLabs connected to an n8n core that checks real-time calendar availability and updates databases naturally.",
-      impact: "Saves up to 35 hours weekly by automating receptionist bookings and 24/7 call vetting.",
-      timeSaved: "35 Hours/Week",
-      technologies: ["n8n", "Vapi", "OpenAI", "ElevenLabs", "Airtable", "Google Calendar"],
+      title: 'AI Voice Receptionist & Appointment System',
+      category: 'Voice AI & Scheduling',
+      filterGroup: 'Voice & Chat AI',
+      problem:
+        'Missed phone inquiries outside operational hours and manual front-desk scheduling backlogs resulted in lost bookings and administrative overhead.',
+      solution:
+        'Developed an automated AI voice receptionist using Vapi and ElevenLabs connected to an n8n core that checks real-time calendar availability and updates databases naturally.',
+      impact: 'Saves up to 35 hours weekly by automating receptionist bookings and 24/7 call vetting.',
+      timeSaved: '35 hrs/week',
+      technologies: ['n8n', 'Vapi', 'OpenAI', 'ElevenLabs', 'Airtable', 'Google Calendar'],
       features: [
-        "Human-like real-time voice call handling and query answering",
-        "Verification of caller information and slot availability",
-        "Direct scheduling, reschedules, and cancellations",
-        "Airtable database synchronization and client SMS/Email confirmation flow"
+        'Human-like real-time voice call handling and query answering',
+        'Verification of caller information and slot availability',
+        'Direct scheduling, reschedules, and cancellations',
+        'Airtable database synchronization and client SMS/Email confirmation flow',
       ],
-      icon: <PhoneCall className="w-5 h-5 text-emerald-400" />,
+      icon: <PhoneCall className="w-4 h-4 text-emerald-700" />,
       screenshots: [
-        "/AI Voice Receptionist & Appointment Sheduling System/ChatGPT Image Jun 29, 2026, 03_14_52 PM.png",
-        "/AI Voice Receptionist & Appointment Sheduling System/Screenshot 2026-06-29 135844.png",
-        "/AI Voice Receptionist & Appointment Sheduling System/Screenshot 2026-06-29 135915.png",
-        "/AI Voice Receptionist & Appointment Sheduling System/Screenshot 2026-06-29 135932.png",
-        "/AI Voice Receptionist & Appointment Sheduling System/Screenshot 2026-06-29 140007.png",
-        "/AI Voice Receptionist & Appointment Sheduling System/3JQ2PiQpra.png"
-      ]
-    },
-    {
-      id: 2,
-      title: "AI Job Scraper & Resume Optimizer",
-      category: "Data Scraping & AI Content",
-      problem: "Manual search across scattered job boards and the repetitive task of tailoring resumes to specific descriptions consumed hours every day.",
-      solution: "Engineered an n8n pipeline that automatically scrapes job listings, parses key skills, uses OpenRouter AI to optimize resume content, and delivers ready-to-use application drafts to Slack.",
-      impact: "Accelerated application velocity by 3x and automated daily tracking metrics.",
-      timeSaved: "15 Hours/Week",
-      technologies: ["n8n", "OpenRouter", "Google Docs API", "Slack API", "Webhooks"],
-      features: [
-        "Automated scraper for targeted job listing feeds",
-        "AI parsing of job descriptions to extract required skills and keywords",
-        "Dynamic resume content customization via OpenRouter",
-        "Slack notification system delivering custom-tailored drafts and matching metrics"
+        '/AI Voice Receptionist & Appointment Sheduling System/ChatGPT Image Jun 29, 2026, 03_14_52 PM.png',
+        '/AI Voice Receptionist & Appointment Sheduling System/Screenshot 2026-06-29 135844.png',
+        '/AI Voice Receptionist & Appointment Sheduling System/Screenshot 2026-06-29 135915.png',
+        '/AI Voice Receptionist & Appointment Sheduling System/Screenshot 2026-06-29 135932.png',
+        '/AI Voice Receptionist & Appointment Sheduling System/Screenshot 2026-06-29 140007.png',
+        '/AI Voice Receptionist & Appointment Sheduling System/3JQ2PiQpra.png',
       ],
-      icon: <Search className="w-5 h-5 text-blue-400" />,
-      screenshots: [
-        "/AI Job Scraper & Resume Optimizer/ChatGPT Image Jun 29, 2026, 02_35_09 PM.png",
-        "/AI Job Scraper & Resume Optimizer/Screenshot 2026-06-19 180931.png",
-        "/AI Job Scraper & Resume Optimizer/Screenshot 2026-06-19 181252.png",
-        "/AI Job Scraper & Resume Optimizer/Screenshot 2026-06-19 181411.png"
-      ]
-    },
-    {
-      id: 3,
-      title: "AI Research Assistant & Newsletter System",
-      category: "AI Agents & Newsletters",
-      problem: "Aggregating news, weather forecasts, Wikipedia knowledge, and trends for daily reports took valuable manual compilation and formatting effort.",
-      solution: "Built a scheduled n8n workflow leveraging a Google Gemini AI Agent with active web search tools to compile briefs, format them in markdown, and email briefs via Gmail.",
-      impact: "Reduced newsletter compilation effort by 95%, saving over 22 hours per month.",
-      timeSaved: "5 Hours/Week",
-      technologies: ["n8n", "Google Gemini", "SerpAPI", "OpenWeatherMap", "Gmail API", "Google Sheets"],
-      features: [
-        "Scheduled morning triggers prompting Gemini AI Agents",
-        "Live web searches via Wikipedia and Google Search APIs",
-        "Automated HTML newsletter construction and content review",
-        "Google Sheets archiving of daily records and generated updates"
-      ],
-      icon: <Database className="w-5 h-5 text-purple-400" />,
-      screenshots: [
-        "/AI-Powered Daily Research & Newsletter Automation/ChatGPT Image Jun 29, 2026, 02_38_27 PM.png",
-        "/AI-Powered Daily Research & Newsletter Automation/Screenshot 2026-06-13 230953.png",
-        "/AI-Powered Daily Research & Newsletter Automation/Screenshot 2026-06-19 182106.png",
-        "/AI-Powered Daily Research & Newsletter Automation/Screenshot 2026-06-19 182201.png"
-      ]
-    },
-    {
-      id: 4,
-      title: "AI YouTube Shorts Generation System",
-      category: "Content Operations & Media",
-      problem: "Scaling short-form media assets required full-time editors, scriptwriting, voice narrators, and manual rendering and scheduling.",
-      solution: "Created an automated n8n media pipeline that drafts trending scripts with Gemini, converts audio voiceovers, creates media panels, and schedules uploads directly to YouTube.",
-      impact: "Maintains a constant content publishing flow (3 videos daily) driving organic views.",
-      timeSaved: "28 Hours/Week",
-      technologies: ["n8n", "Google Gemini", "Vertex AI", "OAuth2", "YouTube Data API"],
-      features: [
-        "Script generation based on social trend indicators",
-        "Automated voice synthesizing and visual asset collection",
-        "Auto-generation of descriptions and SEO tags",
-        "Direct scheduling and publishing via secure YouTube API integrations"
-      ],
-      icon: <Youtube className="w-5 h-5 text-pink-400" />,
-      screenshots: [
-        "/AI-Powered YouTube Shorts Generation & Publishing System/ChatGPT Image Jun 29, 2026, 02_42_33 PM.png",
-        "/AI-Powered YouTube Shorts Generation & Publishing System/yt.png",
-        "/AI-Powered YouTube Shorts Generation & Publishing System/yt2.png",
-        "/AI-Powered YouTube Shorts Generation & Publishing System/n8n.png"
-      ]
-    },
-    {
-      id: 5,
-      title: "Customer Support Chatbot Automation",
-      category: "AI Chatbots & CRM Pipelines",
-      problem: "Handling customer inquiries, product questions, and orders manually on Facebook Messenger delayed responses and led to missed leads after hours, while manual lead logging in CRM caused administrative bottlenecks.",
-      solution: "Built a Zapier-powered automated answering chatbot using OpenAI (ChatGPT) that qualifies leads, handles product questions, collects order information, and logs contacts directly to HubSpot CRM and Google Sheets.",
-      impact: "Drives instant support responses, auto-qualifies 24/7 lead inquiries, and syncs contacts to CRM instantly.",
-      timeSaved: "25 Hours/Week",
-      technologies: ["Zapier", "OpenAI (ChatGPT)", "Facebook Messenger", "Slack", "Google Sheets", "HubSpot"],
-      features: [
-        "AI Decision Engine routing conversation based on client intent",
-        "Automated lead tracking & HubSpot CRM contact creation",
-        "Slack alerts for human agent escalation when custom assistance is needed",
-        "Google Sheets logging for direct conversational archiving"
-      ],
-      icon: <MessageSquare className="w-5 h-5 text-indigo-400" />,
-      screenshots: [
-        "/kawayan-chat-preview.jpg",
-        "/kawayan-infographic.png",
-        "/kawayan-zapier-flow.png"
-      ]
-    },
-    {
-      id: 6,
-      title: "CRM & Pipeline Automation Management",
-      category: "CRM & Workflow Pipelines",
-      problem: "Manual follow-ups, slow lead mapping, and scattered customer communication channels caused admin delays in assigning survey engineers to property sites.",
-      solution: "Built a fully automated Zapier-powered CRM and pipeline management system using HubSpot. Leads are captured from web forms, Facebook Ads, and phone calls, validated, enriched, added to the correct pipeline stage, and followed up automatically via Gmail and Slack.",
-      impact: "Speeds up field deployment times by 5x, reduces manual work by 80%, and keeps customer records 100% synchronized in real time.",
-      timeSaved: "20 Hours/Week",
-      technologies: ["Zapier", "HubSpot CRM", "Google Sheets", "Gmail", "Slack", "Calendly"],
-      features: [
-        "Multi-source lead capture from web forms, Facebook Ads, and phone calls",
-        "Automated lead validation, enrichment, and HubSpot CRM contact creation",
-        "AI-powered lead qualification and scoring with OpenAI (ChatGPT)",
-        "Automated follow-up emails, task creation, and Slack team notifications",
-        "Real-time Google Sheets reporting and weekly pipeline performance reports"
-      ],
-      icon: <Briefcase className="w-5 h-5 text-amber-400" />,
-      screenshots: [
-        "/axis-zapier-flow.jpg",
-        "/axis-crm-infographic.jpg",
-        "/axis-banner.png"
-      ]
     },
     {
       id: 7,
-      title: "AI-Powered CRM & Service Operations Automation",
-      category: "AI Chatbots & CRM Pipelines",
-      problem: "HVAC businesses struggled with slow lead response times, manual technician dispatch, missed follow-ups, and disconnected sales and operations workflows that caused lost revenue and poor customer experience.",
-      solution: "Built an enterprise-grade n8n automation that covers the entire HVAC customer journey — from AI-powered lead capture and qualification to technician dispatch, estimate generation, payment processing, post-service follow-ups, and real-time reporting.",
-      impact: "90% faster response times, 40% increase in conversions, 70% less manual work, and 95% automated follow-ups — running 24/7 with zero manual intervention.",
-      timeSaved: "40+ Hours/Week",
-      technologies: ["n8n", "OpenAI (GPT)", "HubSpot CRM", "Google Maps API", "Google Drive", "Google Calendar", "Gmail", "Slack", "Twilio", "Stripe", "Google Sheets", "QuickBooks"],
-      features: [
-        "Multi-channel lead capture via Website, Facebook Ads, Google Ads, Live Chat & Phone",
-        "AI lead qualification, scoring, and segmentation (Hot / Warm / Cold)",
-        "Smart technician assignment based on ZIP code and availability",
-        "AI-generated estimates, automated emails, SMS confirmations, and Slack alerts",
-        "Invoice generation, Stripe payment processing, and appointment scheduling",
-        "Intelligent follow-up sequences with personalized AI emails and SMS reminders",
-        "Post-service documentation, automated review requests, and KPI dashboard reporting"
+      title: 'AI-Powered CRM & Service Operations Automation',
+      category: 'CRM & Field Service Operations',
+      filterGroup: 'CRM & Operations',
+      problem:
+        'HVAC businesses struggled with slow lead response times, manual technician dispatch, missed follow-ups, and disconnected sales and operations workflows that caused lost revenue.',
+      solution:
+        'Built an end-to-end n8n automation covering the entire HVAC customer journey — from AI-powered lead capture and qualification to technician dispatch, estimates, payments, follow-ups, and reporting.',
+      impact: '90% faster response times, 40% increase in conversions, and 70% less manual work.',
+      timeSaved: '40+ hrs/week',
+      technologies: [
+        'n8n',
+        'OpenAI (GPT)',
+        'HubSpot CRM',
+        'Google Maps API',
+        'Google Drive',
+        'Google Calendar',
+        'Gmail',
+        'Slack',
+        'Twilio',
+        'Stripe',
+        'Google Sheets',
+        'QuickBooks',
       ],
-      icon: <Cpu className="w-5 h-5 text-cyan-400" />,
-      screenshots: [
-        "/hvac-infographic.jpg",
-        "/hvac-workflow.png",
-        "/hvac-summary.png"
-      ]
+      features: [
+        'Multi-channel lead capture via Website, Facebook Ads, Google Ads, Live Chat & Phone',
+        'AI lead qualification, scoring, and segmentation (Hot / Warm / Cold)',
+        'Smart technician assignment based on ZIP code and availability',
+        'AI-generated estimates, automated emails, SMS confirmations, and Slack alerts',
+        'Invoice generation, Stripe payment processing, and appointment scheduling',
+        'Intelligent follow-up sequences with personalized AI emails and SMS reminders',
+        'Post-service documentation, automated review requests, and KPI dashboard reporting',
+      ],
+      icon: <Cpu className="w-4 h-4 text-emerald-700" />,
+      screenshots: ['/hvac-infographic.jpg', '/hvac-workflow.png', '/hvac-summary.png'],
     },
     {
       id: 8,
-      title: "AI Multi-Hospital Scheduling & Patient Management",
-      category: "AI Chatbots & CRM Pipelines",
-      problem: "Healthcare providers struggled with manual appointment booking, scheduling conflicts, disconnected patient records, and slow staff notifications — causing delays in patient care and high administrative overhead.",
-      solution: "Built an enterprise-grade n8n automation covering the full patient journey: AI-powered appointment analysis, doctor assignment by specialty, real-time calendar sync, automated billing, medical report generation, and post-visit follow-ups across multiple hospitals and clinics.",
-      impact: "Faster scheduling, fewer conflicts, reduced admin workload, and improved patient satisfaction — running end-to-end with zero manual intervention.",
-      timeSaved: "40+ Hours/Week",
-      technologies: ["n8n", "OpenAI", "PostgreSQL", "Google Calendar", "Microsoft Outlook", "HubSpot", "Gmail", "Twilio", "WhatsApp Cloud API", "Google Docs", "Stripe", "QuickBooks", "Google Sheets"],
-      features: [
-        "AI-powered appointment analysis, specialty routing, and urgency detection",
-        "Multi-hospital and multi-clinic real-time doctor & room availability checks",
-        "Automated patient record creation and HubSpot CRM contact management",
-        "Email, SMS, and WhatsApp notifications for patients and medical staff",
-        "Invoice generation, Stripe payment processing, and QuickBooks sync",
-        "AI-generated medical follow-up messages and patient satisfaction surveys",
-        "Google Sheets and Power BI dashboard updates for KPI tracking"
+      title: 'AI Multi-Hospital Scheduling & Patient Management',
+      category: 'Healthcare Operations',
+      filterGroup: 'Full-Stack & SaaS',
+      problem:
+        'Healthcare providers struggled with manual appointment booking, scheduling conflicts, disconnected patient records, and slow staff notifications — causing delays in patient care.',
+      solution:
+        'Built an end-to-end n8n automation covering the full patient journey: AI-powered appointment analysis, doctor assignment by specialty, calendar sync, billing, reports, and post-visit follow-ups.',
+      impact: 'Faster scheduling, fewer conflicts, and reduced administrative overhead across clinics.',
+      timeSaved: '40+ hrs/week',
+      technologies: [
+        'n8n',
+        'OpenAI',
+        'PostgreSQL',
+        'Google Calendar',
+        'Microsoft Outlook',
+        'HubSpot',
+        'Gmail',
+        'Twilio',
+        'WhatsApp Cloud API',
+        'Google Docs',
+        'Stripe',
+        'QuickBooks',
       ],
-      icon: <HeartPulse className="w-5 h-5 text-rose-400" />,
+      features: [
+        'AI-powered appointment analysis, specialty routing, and urgency detection',
+        'Multi-hospital and multi-clinic real-time doctor & room availability checks',
+        'Automated patient record creation and HubSpot CRM contact management',
+        'Email, SMS, and WhatsApp notifications for patients and medical staff',
+        'Invoice generation, Stripe payment processing, and QuickBooks sync',
+        'AI-generated medical follow-up messages and patient satisfaction surveys',
+        'Google Sheets and Power BI dashboard updates for KPI tracking',
+      ],
+      icon: <HeartPulse className="w-4 h-4 text-emerald-700" />,
+      screenshots: ['/hospital-infographic.png', '/hospital-workflow.png'],
+    },
+    {
+      id: 5,
+      title: 'Customer Support Chatbot Automation',
+      category: 'AI Chatbots & CRM',
+      filterGroup: 'Voice & Chat AI',
+      problem:
+        'Handling customer inquiries, product questions, and orders manually on Facebook Messenger delayed responses and led to missed leads after hours.',
+      solution:
+        'Built a Zapier-powered chatbot using OpenAI that qualifies leads, handles product questions, collects order details, and logs contacts directly to HubSpot CRM and Google Sheets.',
+      impact: 'Instant 24/7 support responses, automatic lead qualification, and real-time CRM sync.',
+      timeSaved: '25 hrs/week',
+      technologies: ['Zapier', 'OpenAI (ChatGPT)', 'Facebook Messenger', 'Slack', 'Google Sheets', 'HubSpot'],
+      features: [
+        'AI decision engine routing conversations based on client intent',
+        'Automated lead tracking & HubSpot CRM contact creation',
+        'Slack alerts for human agent escalation when custom assistance is needed',
+        'Google Sheets logging for direct conversational archiving',
+      ],
+      icon: <MessageSquare className="w-4 h-4 text-emerald-700" />,
+      screenshots: ['/kawayan-chat-preview.jpg', '/kawayan-infographic.png', '/kawayan-zapier-flow.png'],
+    },
+    {
+      id: 6,
+      title: 'CRM & Pipeline Automation Management',
+      category: 'CRM & Workflow Pipelines',
+      filterGroup: 'CRM & Operations',
+      problem:
+        'Manual follow-ups, slow lead mapping, and scattered customer communication channels caused admin delays in assigning survey engineers to property sites.',
+      solution:
+        'Built a Zapier-powered CRM and pipeline management system using HubSpot. Leads from web forms, ads, and calls are validated, enriched, staged, and followed up automatically.',
+      impact: '5x faster field deployment and 80% less manual back-office work.',
+      timeSaved: '20 hrs/week',
+      technologies: ['Zapier', 'HubSpot CRM', 'Google Sheets', 'Gmail', 'Slack', 'Calendly'],
+      features: [
+        'Multi-source lead capture from web forms, Facebook Ads, and phone calls',
+        'Automated lead validation, enrichment, and HubSpot CRM contact creation',
+        'AI-powered lead qualification and scoring with OpenAI (ChatGPT)',
+        'Automated follow-up emails, task creation, and Slack team notifications',
+        'Real-time Google Sheets reporting and weekly pipeline performance reports',
+      ],
+      icon: <Briefcase className="w-4 h-4 text-emerald-700" />,
+      screenshots: ['/axis-zapier-flow.jpg', '/axis-crm-infographic.jpg', '/axis-banner.png'],
+    },
+    {
+      id: 2,
+      title: 'AI Job Scraper & Resume Optimizer',
+      category: 'Data Scraping & AI Content',
+      filterGroup: 'Content & Research',
+      problem:
+        'Manual search across scattered job boards and the repetitive task of tailoring resumes to specific descriptions consumed hours every day.',
+      solution:
+        'Engineered an n8n pipeline that scrapes job listings, parses key skills, uses OpenRouter AI to optimize resume content, and delivers ready-to-use drafts to Slack.',
+      impact: 'Accelerated application velocity by 3x and automated daily tracking.',
+      timeSaved: '15 hrs/week',
+      technologies: ['n8n', 'OpenRouter', 'Google Docs API', 'Slack API', 'Webhooks'],
+      features: [
+        'Automated scraper for targeted job listing feeds',
+        'AI parsing of job descriptions to extract required skills and keywords',
+        'Dynamic resume content customization via OpenRouter',
+        'Slack notification system delivering custom-tailored drafts and matching metrics',
+      ],
+      icon: <Search className="w-4 h-4 text-emerald-700" />,
       screenshots: [
-        "/hospital-infographic.png",
-        "/hospital-workflow.png"
-      ]
-    }
+        '/AI Job Scraper & Resume Optimizer/ChatGPT Image Jun 29, 2026, 02_35_09 PM.png',
+        '/AI Job Scraper & Resume Optimizer/Screenshot 2026-06-19 180931.png',
+        '/AI Job Scraper & Resume Optimizer/Screenshot 2026-06-19 181252.png',
+        '/AI Job Scraper & Resume Optimizer/Screenshot 2026-06-19 181411.png',
+      ],
+    },
+    {
+      id: 3,
+      title: 'AI Research Assistant & Newsletter System',
+      category: 'AI Agents & Newsletters',
+      filterGroup: 'Content & Research',
+      problem:
+        'Aggregating news, weather forecasts, Wikipedia knowledge, and trends for daily reports took valuable manual compilation and formatting effort.',
+      solution:
+        'Built a scheduled n8n workflow leveraging a Google Gemini AI Agent with active web search tools to compile briefs, format them cleanly, and send them via Gmail.',
+      impact: 'Reduced newsletter compilation effort by 95%, saving over 22 hours per month.',
+      timeSaved: '5 hrs/week',
+      technologies: ['n8n', 'Google Gemini', 'SerpAPI', 'OpenWeatherMap', 'Gmail API', 'Google Sheets'],
+      features: [
+        'Scheduled morning triggers prompting Gemini AI Agents',
+        'Live web searches via Wikipedia and Google Search APIs',
+        'Automated HTML newsletter construction and content review',
+        'Google Sheets archiving of daily records and generated updates',
+      ],
+      icon: <Database className="w-4 h-4 text-emerald-700" />,
+      screenshots: [
+        '/AI-Powered Daily Research & Newsletter Automation/ChatGPT Image Jun 29, 2026, 02_38_27 PM.png',
+        '/AI-Powered Daily Research & Newsletter Automation/Screenshot 2026-06-13 230953.png',
+        '/AI-Powered Daily Research & Newsletter Automation/Screenshot 2026-06-19 182106.png',
+        '/AI-Powered Daily Research & Newsletter Automation/Screenshot 2026-06-19 182201.png',
+      ],
+    },
+    {
+      id: 4,
+      title: 'AI YouTube Shorts Generation System',
+      category: 'Content Operations & Media',
+      filterGroup: 'Content & Research',
+      problem:
+        'Scaling short-form media assets required full-time editors, scriptwriting, voice narrators, and manual rendering and scheduling.',
+      solution:
+        'Created an automated n8n media pipeline that drafts trending scripts with Gemini, converts audio voiceovers, assembles media panels, and schedules uploads to YouTube.',
+      impact: 'Publishes 3 short-form videos daily with minimal manual intervention.',
+      timeSaved: '28 hrs/week',
+      technologies: ['n8n', 'Google Gemini', 'Vertex AI', 'OAuth2', 'YouTube Data API'],
+      features: [
+        'Script generation based on social trend indicators',
+        'Automated voice synthesizing and visual asset collection',
+        'Auto-generation of descriptions and SEO tags',
+        'Direct scheduling and publishing via YouTube Data API',
+      ],
+      icon: <Youtube className="w-4 h-4 text-emerald-700" />,
+      screenshots: [
+        '/AI-Powered YouTube Shorts Generation & Publishing System/ChatGPT Image Jun 29, 2026, 02_42_33 PM.png',
+        '/AI-Powered YouTube Shorts Generation & Publishing System/yt.png',
+        '/AI-Powered YouTube Shorts Generation & Publishing System/yt2.png',
+        '/AI-Powered YouTube Shorts Generation & Publishing System/n8n.png',
+      ],
+    },
   ];
+
+  const filters: FilterKey[] = [
+    'All',
+    'Full-Stack & SaaS',
+    'Voice & Chat AI',
+    'CRM & Operations',
+    'Content & Research',
+  ];
+
+  const visibleProjects =
+    activeFilter === 'All'
+      ? projects
+      : projects.filter((p) => p.filterGroup === activeFilter);
 
   const handleOpenProject = (proj: Project) => {
     setSelectedProject(proj);
@@ -284,177 +365,179 @@ export default function Portfolio() {
 
   const handlePrevSlide = () => {
     if (!selectedProject) return;
-    const hasVideo = !!selectedProject.videoUrl;
-    const totalSlides = hasVideo ? selectedProject.screenshots.length + 1 : selectedProject.screenshots.length;
-    setCurrentSlide((prev) => 
-      prev === 0 ? totalSlides - 1 : prev - 1
-    );
+    const totalSlides = selectedProject.videoUrl
+      ? selectedProject.screenshots.length + 1
+      : selectedProject.screenshots.length;
+    setCurrentSlide((prev) => (prev === 0 ? totalSlides - 1 : prev - 1));
   };
 
   const handleNextSlide = () => {
     if (!selectedProject) return;
-    const hasVideo = !!selectedProject.videoUrl;
-    const totalSlides = hasVideo ? selectedProject.screenshots.length + 1 : selectedProject.screenshots.length;
-    setCurrentSlide((prev) => 
-      prev === totalSlides - 1 ? 0 : prev + 1
-    );
+    const totalSlides = selectedProject.videoUrl
+      ? selectedProject.screenshots.length + 1
+      : selectedProject.screenshots.length;
+    setCurrentSlide((prev) => (prev === totalSlides - 1 ? 0 : prev + 1));
   };
 
   return (
-    <section id="portfolio" className="py-24 relative z-10">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <section id="portfolio" className="py-20 md:py-24 bg-[#EEF2F6] dark:bg-[#0F141C]">
+      <div className="max-w-6xl mx-auto px-6">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <span className="text-xs font-semibold text-secondary tracking-widest font-space uppercase bg-secondary/10 px-3.5 py-1.5 rounded-full border border-secondary/20">
-            CASE PORTFOLIO
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-display tracking-tight mt-6">
-            Featured Systems & Deployments
-          </h2>
-          <p className="text-slate-400 mt-4 text-base md:text-lg">
-            A showcase of custom SaaS modules, intelligent AI systems, and business automation suites delivered for high-efficiency operations.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400 mb-2">
+              Selected work
+            </p>
+            <h2 className="font-display font-bold text-slate-900 dark:text-slate-100">
+              Systems built for real businesses
+            </h2>
+            <p className="text-slate-600 dark:text-slate-300 mt-3 text-base leading-relaxed">
+              Click any project to inspect the problem, solution, screenshots, and video walkthrough.
+            </p>
+          </div>
         </div>
 
-        {/* Portfolio Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {projects.map((project) => (
-            <div
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap gap-2 mb-10">
+          {filters.map((filter) => {
+            const isActive = activeFilter === filter;
+            return (
+              <button
+                key={filter}
+                onClick={() => setActiveFilter(filter)}
+                className={`text-sm font-medium px-4 py-2 rounded-lg border transition-colors ${
+                  isActive
+                    ? 'bg-slate-900 dark:bg-emerald-600 text-white border-slate-900 dark:border-emerald-600'
+                    : 'bg-white dark:bg-[#1A222E] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-500 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Project Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {visibleProjects.map((project) => (
+            <article
               key={project.id}
-              data-cursor-text="VIEW_FLOW_BLUEPRINT"
               onClick={() => handleOpenProject(project)}
-              className="glass-panel rounded-2xl overflow-hidden hover:border-slate-700/80 transition-all duration-300 flex flex-col group cursor-pointer"
+              className="surface-card surface-card-hover rounded-2xl overflow-hidden flex flex-col cursor-pointer group"
             >
-              {/* Graphic Thumbnail Area */}
-              <div className="h-64 w-full bg-slate-950/40 border-b border-slate-850/80 relative overflow-hidden flex items-center justify-center">
-                <img 
-                  src={encodeURI(project.screenshots[0])} 
-                  alt={project.title} 
-                  className="w-full h-full object-cover object-top opacity-50 group-hover:opacity-85 group-hover:scale-[1.02] transition-all duration-500"
+              {/* Crisp Bright Screenshot */}
+              <div className="aspect-[16/10] w-full bg-slate-100 dark:bg-[#121821] border-b border-slate-200 dark:border-slate-700/70 relative overflow-hidden">
+                <img
+                  src={encodeURI(project.screenshots[0])}
+                  alt={project.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/25 to-transparent" />
-                <span className="absolute bottom-4 left-4 bg-slate-900/90 border border-slate-800 px-3 py-1 rounded-md text-[10px] font-mono text-primary font-bold shadow-lg">
-                  {project.technologies[0]} Canvas / Pipeline
-                </span>
-                <span className="absolute top-4 right-4 bg-[#030712]/80 border border-slate-800/85 px-2.5 py-1 rounded text-[9px] font-mono text-slate-400 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Maximize2 size={10} /> Click to Open
-                </span>
+                {project.videoUrl && (
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-white/95 dark:bg-[#1A222E]/95 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-600 text-xs font-medium px-2.5 py-1 rounded-full shadow-sm">
+                    <PlayCircle size={13} className="text-emerald-600 dark:text-emerald-400" />
+                    Video demo
+                  </span>
+                )}
               </div>
 
-              {/* Text Info */}
-              <div className="p-8 flex flex-col flex-grow justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-bold text-slate-500 font-space tracking-wider uppercase">
-                      {project.category}
-                    </span>
-                    <span className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 flex items-center justify-center">
-                      {project.icon}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl md:text-2xl font-bold font-display text-white mb-4 group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <div className="space-y-4 mb-6">
-                    <div>
-                      <span className="text-xs font-bold font-space uppercase text-slate-500 block">Problem</span>
-                      <p className="text-slate-400 text-sm mt-1 leading-relaxed line-clamp-3">
-                        {project.problem}
-                      </p>
-                    </div>
-                    <div>
-                      <span className="text-xs font-bold font-space uppercase text-slate-500 block">Solution</span>
-                      <p className="text-slate-300 text-sm mt-1 leading-relaxed line-clamp-3">
-                        {project.solution}
-                      </p>
-                    </div>
-                  </div>
+              {/* Card Body */}
+              <div className="p-6 md:p-7 flex flex-col flex-grow">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/70 px-2.5 py-0.5 rounded-full">
+                    {project.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <Clock size={13} />
+                    {project.timeSaved} saved
+                  </span>
                 </div>
 
-                {/* Key Metrics & Button */}
-                <div>
-                  <div className="grid grid-cols-2 gap-4 border-t border-b border-slate-800/80 py-4 mb-6">
-                    <div className="flex items-center gap-2">
-                      <Clock size={16} className="text-primary animate-pulse" />
-                      <div>
-                        <span className="text-[10px] text-slate-500 uppercase block font-space">Time Saved</span>
-                        <span className="text-sm font-bold text-slate-200">{project.timeSaved}</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Briefcase size={16} className="text-secondary" />
-                      <div>
-                        <span className="text-[10px] text-slate-500 uppercase block font-space">Business Impact</span>
-                        <span className="text-sm font-bold text-slate-200 truncate block max-w-[150px]">{project.impact}</span>
-                      </div>
-                    </div>
-                  </div>
+                <h3 className="text-xl font-display font-bold text-slate-900 dark:text-slate-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors mb-2.5">
+                  {project.title}
+                </h3>
 
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-wrap gap-1.5 max-w-[70%]">
-                      {project.technologies.slice(0, 3).map((tech, i) => (
-                        <span key={i} className="text-[10px] font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-md">
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 3 && (
-                        <span className="text-[10px] font-mono text-slate-500 bg-slate-900 border border-slate-850 px-2 py-1 rounded-md">
-                          +{project.technologies.length - 3} more
-                        </span>
-                      )}
-                    </div>
-                    <span
-                      className="flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-primary transition-colors font-space group/btn"
-                    >
-                      Case details
-                      <ArrowUpRight size={14} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                    </span>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 mb-5">
+                  {project.solution}
+                </p>
+
+                <div className="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between gap-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.technologies.slice(0, 3).map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-xs text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-md"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.technologies.length > 3 && (
+                      <span className="text-xs text-slate-500 dark:text-slate-400 px-1.5 py-1">
+                        +{project.technologies.length - 3}
+                      </span>
+                    )}
                   </div>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 whitespace-nowrap transition-colors">
+                    View
+                    <ArrowUpRight size={15} />
+                  </span>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
 
-      {/* Expanded Project Details Overlay Modal */}
+      {/* Project Details Modal */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#030712]/90 backdrop-blur-md animate-in fade-in duration-300">
-          <div className="glass-panel w-full max-w-3xl rounded-3xl overflow-hidden shadow-2xl relative max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
-            {/* Modal Header */}
-            <div className="p-6 md:p-8 border-b border-slate-800/80 flex items-center justify-between bg-slate-950/60">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white dark:bg-[#1A222E] border border-slate-200 dark:border-slate-700 w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-project-title"
+          >
+            {/* Header */}
+            <div className="px-6 py-5 md:px-8 border-b border-slate-200 dark:border-slate-700 flex items-start justify-between gap-4 bg-white dark:bg-[#1A222E]">
               <div>
-                <span className="text-xs font-bold text-primary font-space uppercase tracking-wider">
+                <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1">
                   {selectedProject.category}
-                </span>
-                <h3 className="text-xl md:text-2xl font-bold font-display text-white mt-1">
+                </p>
+                <h3
+                  id="modal-project-title"
+                  className="text-xl md:text-2xl font-display font-bold text-slate-900 dark:text-slate-100"
+                >
                   {selectedProject.title}
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedProject(null)}
-                className="p-2 rounded-full bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-colors hover:border-slate-700"
+                className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                aria-label="Close modal"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
-            {/* Modal Scroll Content */}
-            <div className="p-6 md:p-8 overflow-y-auto space-y-6 flex-grow no-scrollbar">
-              
-              {/* Carousel Section */}
-              <div className="relative bg-slate-950 p-2 rounded-2xl border border-slate-850 group/carousel">
+            {/* Scroll Body */}
+            <div className="p-6 md:p-8 overflow-y-auto space-y-7 flex-grow">
+              {/* Carousel */}
+              <div className="relative bg-slate-100 dark:bg-[#0F141C] rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
                 {(() => {
                   const hasVideo = !!selectedProject.videoUrl;
                   const isVideoSlide = hasVideo && currentSlide === 0;
                   const screenshotIndex = hasVideo ? currentSlide - 1 : currentSlide;
-                  const totalSlides = hasVideo ? selectedProject.screenshots.length + 1 : selectedProject.screenshots.length;
+                  const totalSlides = hasVideo
+                    ? selectedProject.screenshots.length + 1
+                    : selectedProject.screenshots.length;
 
                   if (isVideoSlide && selectedProject.videoUrl) {
                     return (
-                      <div className="h-72 sm:h-96 w-full relative rounded-xl overflow-hidden border border-slate-800 bg-black">
+                      <div className="aspect-video w-full relative bg-black">
                         <iframe
                           src={getYoutubeEmbedUrl(selectedProject.videoUrl)}
                           className="w-full h-full"
@@ -462,159 +545,156 @@ export default function Portfolio() {
                           allowFullScreen
                           title="Project Demo Video"
                         />
-                        {/* Floating count indicator */}
-                        <span className="absolute bottom-4 right-4 bg-slate-900/90 border border-slate-800/80 px-2.5 py-1 rounded text-xs font-mono text-slate-350">
-                          {currentSlide + 1} / {totalSlides} (Demo Video)
+                        <span className="absolute bottom-3 right-3 bg-white/95 dark:bg-[#1A222E]/95 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-600 px-2.5 py-1 rounded-md text-xs font-medium shadow-sm">
+                          {currentSlide + 1} / {totalSlides} · Video
                         </span>
                       </div>
                     );
                   }
 
                   return (
-                    <div 
-                      data-cursor-text="PREVIEW_CANVAS"
+                    <div
                       onClick={() => setLightboxImage(selectedProject.screenshots[screenshotIndex])}
-                      className="h-72 sm:h-96 w-full relative rounded-xl overflow-hidden flex items-center justify-center cursor-zoom-in"
+                      className="h-72 sm:h-96 w-full relative flex items-center justify-center cursor-zoom-in p-2"
                     >
-                      <img 
-                        src={encodeURI(selectedProject.screenshots[screenshotIndex])} 
-                        alt={`${selectedProject.title} workflow ${screenshotIndex + 1}`} 
-                        className="w-full h-full object-contain"
+                      <img
+                        src={encodeURI(selectedProject.screenshots[screenshotIndex])}
+                        alt={`${selectedProject.title} screenshot ${screenshotIndex + 1}`}
+                        className="max-w-full max-h-full object-contain rounded-lg"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent pointer-events-none" />
-                      
-                      {/* Floating count indicator */}
-                      <span className="absolute bottom-4 right-4 bg-slate-900/90 border border-slate-800/80 px-2.5 py-1 rounded text-xs font-mono text-slate-350">
+                      <span className="absolute bottom-3 right-3 bg-white/95 dark:bg-[#1A222E]/95 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-2.5 py-1 rounded-md text-xs font-medium shadow-sm">
                         {currentSlide + 1} / {totalSlides}
                       </span>
                     </div>
                   );
                 })()}
 
-                {/* Left/Right Buttons */}
-                {((selectedProject.videoUrl ? selectedProject.screenshots.length + 1 : selectedProject.screenshots.length) > 1) && (
+                {(selectedProject.videoUrl
+                  ? selectedProject.screenshots.length + 1
+                  : selectedProject.screenshots.length) > 1 && (
                   <>
                     <button
                       onClick={handlePrevSlide}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/80 hover:bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-all shadow-xl hover:scale-105"
-                      aria-label="Previous screenshot"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/95 dark:bg-[#1A222E]/95 hover:bg-white dark:hover:bg-[#232D3D] border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 shadow-md transition-all"
+                      aria-label="Previous slide"
                     >
-                      <ChevronLeft size={20} />
+                      <ChevronLeft size={18} />
                     </button>
                     <button
                       onClick={handleNextSlide}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/80 hover:bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-all shadow-xl hover:scale-105"
-                      aria-label="Next screenshot"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/95 dark:bg-[#1A222E]/95 hover:bg-white dark:hover:bg-[#232D3D] border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 shadow-md transition-all"
+                      aria-label="Next slide"
                     >
-                      <ChevronRight size={20} />
+                      <ChevronRight size={18} />
                     </button>
                   </>
                 )}
               </div>
 
-              {/* Core Details */}
+              {/* Impact Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-[#151B24] border border-slate-200 dark:border-slate-700 p-4 rounded-xl">
+                <div>
+                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">Business impact</span>
+                  <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1 block">
+                    {selectedProject.impact}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-xs font-medium text-slate-500 dark:text-slate-400 block">Time saved</span>
+                  <span className="text-sm font-semibold text-emerald-700 dark:text-emerald-400 mt-1 block">
+                    {selectedProject.timeSaved}
+                  </span>
+                </div>
+              </div>
+
+              {/* Problem & Solution */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <h4 className="text-sm font-bold font-space uppercase text-slate-400">The Problem</h4>
-                  <p className="text-slate-300 text-sm mt-2 leading-relaxed">
-                    {selectedProject.problem}
-                  </p>
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-2">The problem</h4>
+                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">{selectedProject.problem}</p>
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold font-space uppercase text-slate-400">The Solution</h4>
-                  <p className="text-slate-300 text-sm mt-2 leading-relaxed">
-                    {selectedProject.solution}
-                  </p>
+                  <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-2">What was built</h4>
+                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">{selectedProject.solution}</p>
                 </div>
               </div>
 
-              {/* Business Stats Grid */}
-              <div className="grid grid-cols-2 gap-4 bg-slate-900/40 border border-slate-850 p-4 rounded-xl">
-                <div>
-                  <span className="text-[10px] text-slate-500 uppercase font-space block">Operational Impact</span>
-                  <span className="text-sm font-bold text-white mt-0.5 block">{selectedProject.impact}</span>
-                </div>
-                <div>
-                  <span className="text-[10px] text-slate-500 uppercase font-space block">Time Saved Weekly</span>
-                  <span className="text-sm font-bold text-primary mt-0.5 block">{selectedProject.timeSaved}</span>
-                </div>
-              </div>
-
-              {/* Tech Stack Used */}
+              {/* Features */}
               <div>
-                <h4 className="text-sm font-bold font-space uppercase text-slate-400 mb-3">Technologies Leveraged</h4>
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.technologies.map((tech, i) => (
-                    <span key={i} className="text-xs font-mono text-slate-300 bg-slate-900 border border-slate-800 px-3.5 py-1.5 rounded-lg">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Implemented Features */}
-              <div>
-                <h4 className="text-sm font-bold font-space uppercase text-slate-400 mb-3">Key Systems Engineered</h4>
-                <ul className="space-y-2.5">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">Key features</h4>
+                <ul className="space-y-2">
                   {selectedProject.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-slate-300 text-sm">
-                      <CheckCircle2 size={16} className="text-primary mt-0.5 flex-shrink-0" />
+                    <li key={idx} className="flex items-start gap-2.5 text-slate-700 dark:text-slate-300 text-sm">
+                      <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0" />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Pricing Info */}
+              {/* Tech Stack */}
+              <div>
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 mb-3">Tools & stack</h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-xs font-medium text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1 rounded-md"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Optional Pricing */}
               {selectedProject.price && (
-                <div className="bg-gradient-to-r from-primary/10 to-secondary/10 border border-primary/20 rounded-xl p-5">
-                  <h4 className="text-sm font-bold font-space uppercase text-primary mb-1">💼 Package Pricing</h4>
-                  <p className="text-slate-300 text-sm leading-relaxed">{selectedProject.price}</p>
+                <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-xl p-5">
+                  <h4 className="text-sm font-semibold text-emerald-900 dark:text-emerald-300 mb-1">
+                    Typical engagement scope
+                  </h4>
+                  <p className="text-emerald-900/80 dark:text-emerald-100/80 text-sm leading-relaxed">
+                    {selectedProject.price}
+                  </p>
                 </div>
               )}
-
-
             </div>
 
-            {/* Modal Footer CTA */}
-            <div className="p-6 md:px-8 bg-slate-950/60 border-t border-slate-800/80 flex items-center justify-between gap-3 flex-wrap">
-              <span className="text-xs text-slate-400">Ready to build something similar?</span>
-              <div className="flex items-center gap-3">
-                <a
-                  href="#contact"
-                  onClick={() => setSelectedProject(null)}
-                  className="bg-gradient-to-r from-primary to-secondary text-[#030712] font-semibold text-xs px-5 py-2.5 rounded-full shadow-glow-primary hover:scale-[1.02] active:scale-95 transition-all"
-                >
-                  Schedule Consultation
-                </a>
-              </div>
+            {/* Footer */}
+            <div className="px-6 py-4 md:px-8 bg-slate-50 dark:bg-[#151B24] border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3 flex-wrap">
+              <span className="text-sm text-slate-600 dark:text-slate-300">Want something similar for your business?</span>
+              <a
+                href="https://calendar.app.google/s8aw7EnS9FAKXbrj6"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-emerald-600 hover:bg-emerald-700 dark:hover:bg-emerald-500 text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors"
+              >
+                Book a Strategy Call
+              </a>
             </div>
           </div>
         </div>
       )}
 
-      {/* Fullscreen Lightbox Overlay */}
+      {/* Lightbox */}
       {lightboxImage && (
-        <div 
+        <div
           onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-[100] bg-[#030712]/95 flex flex-col items-center justify-center p-4 cursor-zoom-out animate-in fade-in duration-200"
+          className="fixed inset-0 z-[100] bg-slate-950/90 flex flex-col items-center justify-center p-4 cursor-zoom-out"
         >
-          {/* Close Lightbox */}
           <button
             onClick={() => setLightboxImage(null)}
-            className="absolute top-6 right-6 p-3 rounded-full bg-slate-900 border border-slate-850 text-slate-400 hover:text-white transition-colors"
+            className="absolute top-5 right-5 p-2.5 rounded-full bg-white dark:bg-[#1A222E] text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-lg"
+            aria-label="Close image preview"
           >
             <X size={20} />
           </button>
-          
-          <img 
-            src={encodeURI(lightboxImage)} 
-            alt="Fullscreen n8n workflow details" 
-            className="max-w-full max-h-[85vh] object-contain rounded-xl border border-slate-800 shadow-2xl"
+          <img
+            src={encodeURI(lightboxImage)}
+            alt="Expanded project preview"
+            className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl bg-white"
           />
-          <p className="text-slate-500 font-mono text-[10px] mt-4">
-            Click anywhere or press Esc to close lightbox view
-          </p>
+          <p className="text-white/75 text-xs mt-3">Click anywhere or press Esc to close</p>
         </div>
       )}
     </section>

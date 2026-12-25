@@ -6,54 +6,50 @@ export default function Footer() {
   };
 
   const navLinks = [
-    { name: 'Solutions', href: '#solutions' },
-    { name: 'Portfolio', href: '#portfolio' },
+    { name: 'Work', href: '#portfolio' },
+    { name: 'Services', href: '#solutions' },
     { name: 'Case Studies', href: '#case-studies' },
     { name: 'Process', href: '#process' },
-    { name: 'Testimonials', href: '#testimonials' },
     { name: 'About', href: '#about' },
     { name: 'Contact', href: '#contact' },
   ];
 
   return (
-    <footer className="bg-[#030712] border-t border-slate-900 py-12 relative z-10">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-8">
-        
-        {/* Left: Brand Logo */}
+    <footer className="bg-white dark:bg-[#121821] border-t border-slate-300/70 dark:border-slate-800 py-10">
+      <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-2.5">
-          <span className="h-8 w-8 rounded-lg bg-gradient-to-tr from-primary to-secondary flex items-center justify-center font-display font-extrabold text-[#030712] text-base tracking-tighter">
+          <span className="h-8 w-8 rounded-lg bg-slate-900 dark:bg-emerald-600 flex items-center justify-center font-display font-bold text-white text-xs">
             RA
           </span>
-          <span className="font-display font-bold text-sm text-white">
-            ABIL
+          <span className="font-display font-bold text-sm text-slate-900 dark:text-slate-100">
+            Reale Abil
           </span>
+          <span className="text-slate-300 dark:text-slate-700">·</span>
+          <span className="text-xs text-slate-500 dark:text-slate-400">raabil.com</span>
         </div>
 
-        {/* Center: Navigation Links */}
-        <nav className="flex flex-wrap items-center justify-center gap-6 md:gap-8">
+        <nav className="flex flex-wrap items-center justify-center gap-6" aria-label="Footer Navigation">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-xs font-medium text-slate-500 hover:text-white transition-colors duration-200"
+              className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
             >
               {link.name}
             </a>
           ))}
         </nav>
 
-        {/* Right: Copyright & Back to Top */}
-        <div className="flex items-center gap-6">
-          <span className="text-xs text-slate-500 font-mono">
-            &copy; {new Date().getFullYear()} RA. All rights reserved.
+        <div className="flex items-center gap-4">
+          <span className="text-xs text-slate-500 dark:text-slate-400">
+            © {new Date().getFullYear()} Reale Abil
           </span>
-          
           <button
             onClick={scrollToTop}
-            className="p-2.5 rounded-full bg-slate-900 border border-slate-850 hover:border-slate-700 text-slate-400 hover:text-white transition-colors flex items-center justify-center shadow-lg"
+            className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
             aria-label="Back to top"
           >
-            <ArrowUp size={14} />
+            <ArrowUp size={15} />
           </button>
         </div>
       </div>

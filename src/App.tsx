@@ -11,27 +11,17 @@ import Testimonials from './components/Testimonials';
 import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import InteractiveBackground from './components/InteractiveBackground';
-import CustomCursor from './components/CustomCursor';
 
 export default function App() {
   return (
-    <div className="relative min-h-screen">
-      {/* Dynamic Cursor tracking and trail */}
-      <CustomCursor />
-
-      {/* Interactive global background nodes and grids */}
-      <InteractiveBackground />
-      
-      {/* Navigation */}
+    <div className="min-h-screen bg-[#EEF2F6] dark:bg-[#0F141C] text-slate-800 dark:text-slate-200 transition-colors duration-200">
       <Header />
-      
-      {/* Main Content Layout */}
+
       <main>
         <Hero />
         <Stats />
-        <Solutions />
         <Portfolio />
+        <Solutions />
         <CaseStudies />
         <WorkflowShowcase />
         <Technologies />
@@ -40,8 +30,7 @@ export default function App() {
         <About />
         <Contact />
       </main>
-      
-      {/* Footer */}
+
       <Footer />
     </div>
   );

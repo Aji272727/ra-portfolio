@@ -1,82 +1,88 @@
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle2, FileText } from 'lucide-react';
 
 export default function About() {
   const points = [
     {
-      title: "Who I Help",
-      desc: "Startups, agencies, and enterprise operators looking to eliminate manual task queues, connect disparate SaaS apps, and scale lead conversions."
+      title: 'Who I work with',
+      desc: 'Service businesses, founders, and small teams tired of losing leads to slow follow-ups and messy spreadsheets.',
     },
     {
-      title: "My Specialization",
-      desc: "Architecting n8n/Zapier pipelines, custom AI agents (Gemini/Claude), Vapi voice assistants, and custom software database dashboards."
+      title: 'What I focus on',
+      desc: 'Custom SaaS apps, client portals, n8n/Zapier automation, and practical AI voice or chat assistants that plug into your existing CRM.',
     },
     {
-      title: "My Mission",
-      desc: "To deliver reliable, production-grade automated systems that save hundreds of human hours, reduce costs, and operate seamlessly."
-    }
+      title: 'How I think about builds',
+      desc: 'Simple, maintainable systems beat flashy demos. You get clean ownership, clear docs, and measurable time saved.',
+    },
   ];
 
   return (
-    <section id="about" className="py-24 relative z-10 border-t border-slate-900">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
-          {/* Left: Professional Portrait */}
-          <div className="w-full lg:w-2/5 flex justify-center">
-            <div className="relative group">
-              {/* Outer decorative gradient border */}
-              <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-primary via-secondary to-accent opacity-30 blur-sm group-hover:opacity-60 transition duration-500" />
-              {/* Image Frame */}
-              <div className="relative bg-slate-950 p-2.5 rounded-3xl border border-slate-800/80 shadow-2xl">
-                <img 
-                  src="/portrait.jpg" 
-                  alt="RA - AI Automation Specialist" 
-                  className="w-72 h-72 md:w-80 md:h-80 object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-500"
-                />
-                
-                {/* Floating active indicator badge */}
-                <div className="absolute -bottom-3 -right-3 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="text-[10px] font-bold font-space text-slate-200 uppercase">Available for Q3</span>
-                </div>
+    <section id="about" className="py-20 md:py-24 bg-[#E3E8EF] dark:bg-[#151B24] border-t border-slate-300/70 dark:border-slate-800">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Portrait */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-start">
+            <div className="bg-white dark:bg-[#1A222E] border border-slate-300/75 dark:border-slate-700/70 p-3 rounded-2xl shadow-card dark:shadow-none max-w-sm w-full">
+              <img
+                src="/portrait.jpg"
+                alt="Reale Abil — SaaS Builder and AI Automation Specialist"
+                className="w-full aspect-square object-cover rounded-xl"
+              />
+              <div className="pt-3 px-1 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+                <span className="font-semibold text-slate-900 dark:text-slate-100">Reale Abil</span>
+                <span>Cebu City, Philippines</span>
               </div>
             </div>
           </div>
- 
-          {/* Right: Copy details */}
-          <div className="w-full lg:w-3/5 space-y-8">
+
+          {/* Bio */}
+          <div className="lg:col-span-7 space-y-6">
             <div>
-              <span className="text-xs font-semibold text-secondary tracking-widest font-space uppercase bg-secondary/10 px-3.5 py-1.5 rounded-full border border-secondary/20">
-                ABOUT ME
-              </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-display tracking-tight mt-6">
-                RA
-              </h2>
-              <p className="text-slate-400 mt-2 font-space text-sm md:text-base">
-                AI Automation Engineer & Custom SaaS Developer | Cebu City, Philippines
+              <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400 mb-2">
+                About
               </p>
+              <h2 className="font-display font-bold text-slate-900 dark:text-slate-100">
+                A builder who cares about operations, not just code
+              </h2>
             </div>
 
-            <p className="text-slate-300 text-base md:text-lg leading-relaxed">
-              I specialize in designing and engineering high-impact digital solutions that streamline corporate workflows. By combining custom-trained AI intelligence, automated pipeline tools, and API middleware, I build digital assets that run your operations automatically.
+            <p className="text-slate-600 dark:text-slate-300 text-base md:text-lg leading-relaxed">
+              I’m Reale Abil — founder-minded engineer and automation specialist behind raabil.com. I help businesses turn repetitive manual workflows into reliable software and background automation that run quietly every day.
             </p>
 
-            {/* List of features */}
-            <div className="space-y-6 border-t border-slate-900 pt-8">
-              {points.map((point, idx) => (
-                <div key={idx} className="flex gap-4">
-                  <span className="p-2 rounded-xl bg-slate-900 border border-slate-850 h-fit flex items-center justify-center text-primary mt-1">
-                    <CheckCircle className="w-4 h-4" />
-                  </span>
+            <div className="space-y-5 pt-4 border-t border-slate-300/60 dark:border-slate-700/70">
+              {points.map((point) => (
+                <div key={point.title} className="flex items-start gap-3">
+                  <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 mt-0.5 flex-shrink-0" />
                   <div>
-                    <h3 className="text-base font-bold text-white mb-1 font-display">
+                    <h3 className="text-base font-display font-bold text-slate-900 dark:text-slate-100">
                       {point.title}
                     </h3>
-                    <p className="text-slate-400 text-sm leading-relaxed">
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-1">
                       {point.desc}
                     </p>
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="pt-2 flex flex-wrap gap-4 text-sm">
+              <a
+                href="/Reale_Abil_CV.pdf"
+                download="Reale_Abil_CV.pdf"
+                className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 underline underline-offset-4 transition-colors"
+              >
+                <FileText size={14} />
+                Full CV (PDF)
+              </a>
+              <a
+                href="/Reale_Abil_ATS_CV.pdf"
+                download="Reale_Abil_ATS_CV.pdf"
+                className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 underline underline-offset-4 transition-colors"
+              >
+                <FileText size={14} />
+                ATS-friendly CV (PDF)
+              </a>
             </div>
           </div>
         </div>
